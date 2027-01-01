@@ -15,6 +15,13 @@ __pycache__/
 *.tar.*
 *.lz4
 *.elf
+*.apk
+*.p12
+*.jks
+*.keystore
+*.dex
+*.class
+*.so
 *.efi
 *.bin
 *.fd

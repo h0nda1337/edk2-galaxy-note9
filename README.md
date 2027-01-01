@@ -17,6 +17,7 @@ This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a
 | --- | --- |
 | Board identification | SM-N9600, Qualcomm SDM845, firmware `N9600ZHU9FWC1` |
 | Native CPU tests | [14/14 preflight checks](docs/hardware.md) and [3/3 graphics modes](docs/graphics.md) on a physical Note9 running Android, at EL0 |
+| Android display test | [2,397,600 pixels matched](docs/android-window.md) in a 1080 × 2220 window on the Note9 |
 | Preflight | Checks boot parameters, board identity, RAM coverage and reservations before relocating the firmware |
 | SEC and DXE | A private memory map, a RAM console, page allocation and release |
 | UEFI application | `CrownProbe.efi` calls `GetMemoryMap` and checks every conventional memory range |
@@ -31,7 +32,7 @@ The Exynos Note9 and other Snapdragon variants have not been validated. The [boa
 
 The EDK II application and the native Android harness share the same graphics code. Both render the three sizes reported by this Note9. Every row has guard padding. The [test card](docs/ram-gop.png) came from a private memory buffer on the Snapdragon CPU. The exported 720 × 1480 image matched the UEFI application under QEMU on both the PC and the phone.
 
-The test uses a software framebuffer. The bootloader's display format and stride remain unknown. See [graphics results](docs/graphics.md) for dimensions, checksums and limitations.
+A temporary Android app also presented the test card on the phone. It verified the contents of its own window using PixelCopy. The bootloader's display format and stride remain unknown. See [graphics results](docs/graphics.md) for dimensions, checksums and limitations.
 
 <br clear="right">
 

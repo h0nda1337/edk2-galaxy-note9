@@ -20,6 +20,8 @@ All tests ran on an SM-N9600 with a Snapdragon 845, Android 10 and firmware `N96
 
 [Three display sizes passed](native-gop-results.json) in a separate EL0 executable that uses the same GOP implementation, drawing code and graphics checks as the firmware. Android reported the mode sizes. Pitch and format are lab settings. [See the exported pixels and test method](graphics.md).
 
+An additional [Android window test](android-window.md) displayed the native test card. It verified 2,397,600 pixels of a 1080 × 2220 application window before removing the test package.
+
 ## QEMU on the phone
 
 [14/14 guest checks passed](android-qemu-results.json). The same `crown-ram.bin` used on the [Linux host](tests.md) ran in QEMU 10.0.13 on Android. QEMU used software translation (TCG), a single Cortex-A57 vCPU, the Arm virt machine, no network device and no disks. The runner read the guest's preflight word and RAM log via QMP. Six cases reached `CrownProbe.efi`, checked the UEFI memory map and returned successfully. Eight rejected cases had the expected code and an empty RAM log.

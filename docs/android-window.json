@@ -1,0 +1,13 @@
+{
+  "device": "SM-N9600",
+  "firmware": "N9600ZHU9FWC1",
+  "method": "Android 10 PixelCopy on the test window",
+  "width": 1080,
+  "height": 2220,
+  "android_display_mode": "1440x2960",
+  "gop_crc32": "E57C51AB",
+  "pixels": 2397600,
+  "mismatches": 0,
+  "window_focused": false,
+  "app_removed": true
+}
