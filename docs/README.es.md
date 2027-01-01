@@ -20,6 +20,10 @@ El script verifica las descargas por SHA-256, crea `build-note9`, compila EDK II
 
 El resultado esperado es `29 tests passed (synthetic)`. En 20 de los casos la respuesta correcta es rechazar una configuración incompatible. Los registros quedan en `build-note9/workspace-crown/synthetic/`.
 
+## Prueba nativa en el SM-N9600
+
+El Snapdragon 845 ejecutó el validador del port como proceso AArch64 en Android. Pasaron los [10 casos de prueba](hardware.md). Las direcciones utilizadas son virtuales y privadas del proceso. El arranque físico desde el cargador de Samsung sigue pendiente.
+
 ## Consultar el teléfono
 
 Con Android iniciado, el teléfono autorizado por ADB y PowerShell en la raíz del repositorio, ejecuta
