@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = CrownEarly
+  FILE_GUID = ec4d5048-1800-53f3-98b6-f26029c323b2
+  MODULE_TYPE = SEC
+  VERSION_STRING = 0.2
+  LIBRARY_CLASS = PlatformPrePiLib
+
+[Sources]
+  CrownEarly.c
+  Crown.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+  SimpleInit.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  FdtLib
+  SerialPortLib
+
+[FixedPcd]
+  gSimpleInitTokenSpaceGuid.PcdDeviceTreeStore

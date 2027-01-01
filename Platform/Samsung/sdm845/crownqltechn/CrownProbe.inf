@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = CrownProbe
+  FILE_GUID = 7e9593a3-dd7a-44ea-848a-fb39a566cefe
+  MODULE_TYPE = UEFI_APPLICATION
+  VERSION_STRING = 0.2
+  ENTRY_POINT = UefiMain
+
+[Sources]
+  CrownProbe.c
+  Crown.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib

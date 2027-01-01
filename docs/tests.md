@@ -1,0 +1,55 @@
+# Boot diagnostics
+
+Tested with Debian 13, Clang 19, GCC AArch64 14, DTC 1.7.2, QEMU 10.0.13 and Python 3.13. The EDK II toolchain name is CLANG38.
+
+| Suite | Booted to UEFI application | Expected early rejections | Total passed |
+| --- | ---: | ---: | ---: |
+| Synthetic | 9 | 20 | 29 |
+| FWC1 with simulated RAM | 9 | 20 | 29 |
+
+Each suite checks four board revisions, both memory window edges, an alternate load address, EL2 and an initrd below the diagnostic. Negative cases check the specific rejection reason, five memory sentinels and absence of SEC output. See [test-crown.py](../tools/test-crown.py).
+
+## Local Samsung firmware
+
+After [building](../README.md#build-and-test), run these commands from the repository root. Use your own unmodified SM-N9600 AP archive for N9600ZHU9FWC1. The extractor reads only the boot member. It verifies the uncompressed image digest and compares the reserved-memory layouts.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install lz4==4.4.5
+.venv/bin/python tools/crown_ap.py /path/to/AP_N9600ZHU9FWC1.tar.md5 trees
+python3 tools/test-crown.py --payload build-note9/workspace-crown/crown-ram.bin \
+  --trees trees --logs logs/fwc1
+```
+
+An uncompressed `boot.img` can replace the AP path without installing lz4. Only temporary copies receive simulated RAM or negative test mutations. QEMU uses the Arm virt machine. The firmware does not rely on a phone-specific peripheral in this test.
+
+Selected lines from a successful run
+
+```text
+CROWN SEC PASS
+CROWN MMU: RAM windows ready
+CROWN DXE: boot services online
+CROWN APP: GetMemoryMap Success, free pages=65210
+CROWN DXE: StartImage returned Success
+CROWN DXE PASS
+```
+
+## Unmodified handoff
+
+For a trusted, local bootloader-populated DTB, test its original memory declaration in the emulator
+
+```bash
+python3 tools/test-crown.py --payload build-note9/workspace-crown/crown-ram.bin \
+  --handoff /path/to/local-handoff.dtb
+```
+
+An unpopulated stock tree returns rejection 10. A successful handoff test does not establish hardware bootability. The emulator still supplies the CPU and physical addresses. Do not publish raw trees or boot arguments.
+
+| Code | Reason |
+| --- | --- |
+| 2–5 | Load location, FDT header, initrd, compatibility or root cell widths |
+| 6–8 | Model, SoC or board |
+| 9–10 | RAM encoding or coverage |
+| 11–14 | Reserve table, reserved-memory bus, reg encoding or overlap |
+
+The debug build produces linker warnings about RWX segments in intermediate EDK II ELF files. Memory permissions require review before hardware use.

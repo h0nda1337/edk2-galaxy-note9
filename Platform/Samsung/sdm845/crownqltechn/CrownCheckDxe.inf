@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = CrownCheckDxe
+  FILE_GUID = 681e4e98-2c78-5a3f-9eba-0fd3acfe9d0b
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.2
+  ENTRY_POINT = CrownCheckEntry
+
+[Sources]
+  CrownCheckDxe.c
+  Crown.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+
+[LibraryClasses]
+  DxeServicesLib
+  BaseLib
+  DebugLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  SerialPortLib
+
+[Depex]
+  TRUE

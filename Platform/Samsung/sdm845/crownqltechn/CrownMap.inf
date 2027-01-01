@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = CrownMap
+  FILE_GUID = 8cf00350-f233-4e47-a339-c64026e43dbd
+  MODULE_TYPE = BASE
+  VERSION_STRING = 0.2
+  LIBRARY_CLASS = MemoryInitPeiLib|SEC
+
+[Sources]
+  CrownMap.c
+  Crown.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  ArmPlatformPkg/ArmPlatformPkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+  SimpleInit.dec
+
+[LibraryClasses]
+  ArmMmuLib
+  HobLib
+  PcdLib
+  DebugLib
+
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdFdBaseAddress
+  gArmTokenSpaceGuid.PcdFdSize
+  gArmTokenSpaceGuid.PcdCpuVectorBaseAddress
+  gEmbeddedTokenSpaceGuid.PcdPrePiStackBase
+  gEmbeddedTokenSpaceGuid.PcdPrePiStackSize
+  gSimpleInitTokenSpaceGuid.PcdDeviceTreeStore
