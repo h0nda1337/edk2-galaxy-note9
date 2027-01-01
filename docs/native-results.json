@@ -2,7 +2,7 @@
   "mode": "native AArch64 EL0 on Android",
   "model": "SM-N9600",
   "firmware": "N9600ZHU9FWC1",
-  "sha256": "3ab7f283b3605db89bce2d5f6ad0193575dbcccfbd30a5ed4dbfd1c7cf3f8e53",
+  "sha256": "5a5faee040003d042f4ca9a6fe1de327a2b448d8433c8ddb2fc7e8b5094140cb",
   "tests": [
     {
       "case": "rev03-stock",
@@ -43,6 +43,26 @@
       "case": "rev10-simulated",
       "expected": 1,
       "observed": 1
+    },
+    {
+      "case": "bank-pair",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "bank-reverse",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "bank-gap",
+      "expected": 10,
+      "observed": 10
+    },
+    {
+      "case": "bank-overflow",
+      "expected": 9,
+      "observed": 9
     },
     {
       "case": "firmware-conflict",

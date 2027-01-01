@@ -1,0 +1,177 @@
+{
+  "payload_sha256": "91ea3afd0fc2fe644e5dc93220a576e4458a1927aa3e5e73d03fc790e4fd6c76",
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "device_trees": "synthetic",
+  "cases": [
+    {
+      "test": "rev03",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "rev05",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "rev06",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "rev10",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "reserve-before",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "reserve-end",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "alternate-base",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "el2",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "initrd-ok",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "bank-pair",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "bank-reverse",
+      "expected": "DXE PASS",
+      "observed": "DXE PASS"
+    },
+    {
+      "test": "missing-ram",
+      "expected": "REJECT 10",
+      "observed": "REJECT 10"
+    },
+    {
+      "test": "short-ram",
+      "expected": "REJECT 10",
+      "observed": "REJECT 10"
+    },
+    {
+      "test": "wrong-board",
+      "expected": "REJECT 8",
+      "observed": "REJECT 8"
+    },
+    {
+      "test": "wrong-model",
+      "expected": "REJECT 6",
+      "observed": "REJECT 6"
+    },
+    {
+      "test": "wrong-soc",
+      "expected": "REJECT 7",
+      "observed": "REJECT 7"
+    },
+    {
+      "test": "bad-cells",
+      "expected": "REJECT 12",
+      "observed": "REJECT 12"
+    },
+    {
+      "test": "reserve-heap",
+      "expected": "REJECT 14",
+      "observed": "REJECT 14"
+    },
+    {
+      "test": "reserve-fd",
+      "expected": "REJECT 14",
+      "observed": "REJECT 14"
+    },
+    {
+      "test": "reserve-cross",
+      "expected": "REJECT 14",
+      "observed": "REJECT 14"
+    },
+    {
+      "test": "reserve-multi",
+      "expected": "REJECT 14",
+      "observed": "REJECT 14"
+    },
+    {
+      "test": "reserve-overflow",
+      "expected": "REJECT 14",
+      "observed": "REJECT 14"
+    },
+    {
+      "test": "reserve-invalid",
+      "expected": "REJECT 13",
+      "observed": "REJECT 13"
+    },
+    {
+      "test": "initrd-incomplete",
+      "expected": "REJECT 4",
+      "observed": "REJECT 4"
+    },
+    {
+      "test": "initrd-conflict",
+      "expected": "REJECT 4",
+      "observed": "REJECT 4"
+    },
+    {
+      "test": "nonidentity-ranges",
+      "expected": "REJECT 12",
+      "observed": "REJECT 12"
+    },
+    {
+      "test": "memreserve-conflict",
+      "expected": "REJECT 11",
+      "observed": "REJECT 11"
+    },
+    {
+      "test": "wrong-compat",
+      "expected": "REJECT 5",
+      "observed": "REJECT 5"
+    },
+    {
+      "test": "bank-gap",
+      "expected": "REJECT 10",
+      "observed": "REJECT 10"
+    },
+    {
+      "test": "bank-overflow",
+      "expected": "REJECT 9",
+      "observed": "REJECT 9"
+    },
+    {
+      "test": "too-many-banks",
+      "expected": "REJECT 9",
+      "observed": "REJECT 9"
+    },
+    {
+      "test": "malformed-memory",
+      "expected": "REJECT 9",
+      "observed": "REJECT 9"
+    },
+    {
+      "test": "bad-magic",
+      "expected": "REJECT 3",
+      "observed": "REJECT 3"
+    },
+    {
+      "test": "outside-load-window",
+      "expected": "REJECT 2",
+      "observed": "REJECT 2"
+    }
+  ]
+}

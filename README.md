@@ -16,11 +16,12 @@ This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a
 | Stage | Evidence |
 | --- | --- |
 | Board identification | SM-N9600, Qualcomm SDM845, firmware `N9600ZHU9FWC1` |
-| Native CPU test | [10/10 checks](docs/hardware.md) of the preflight code on a physical Note9 under Android, at EL0 |
+| Native CPU test | [14/14 checks](docs/hardware.md) of the preflight code on a physical Note9 under Android, at EL0 |
 | Preflight | Checks boot parameters, board identity, RAM coverage and reservations before relocating the firmware |
 | SEC and DXE | A private memory map, a RAM console, page allocation and release |
 | UEFI application | `CrownProbe.efi` calls `GetMemoryMap` and checks every conventional memory range |
-| Emulation | 29 cases using synthetic device trees and 29 using local FWC1 trees with simulated RAM |
+| QEMU on a PC | [34 synthetic and 34 FWC1 tests](docs/tests.md) with simulated RAM |
+| QEMU on the Note9 | [14/14 checks](docs/hardware.md#qemu-on-the-phone) in Android, including six complete guest runs of `CrownProbe.efi` |
 
 The Exynos Note9 and other Snapdragon variants have not been validated. The [board files](Platform/Samsung/sdm845/crownqltechn) are maintained here as an overlay for [edk2-sdm845](https://github.com/edk2-porting/edk2-sdm845/tree/e1952621f419f8db60ed28271264e1b5184c571d).
 
@@ -43,11 +44,11 @@ Choose a fresh path with `bash build.sh /path/to/new-build` if `build-note9` alr
 - `build-note9/workspace-crown/synthetic/results.json` — test outcomes and payload digest
 - `build-note9/workspace-crown/synthetic/rev10.log` — one complete guest log
 
-A successful run ends with `29 tests passed (synthetic)`. The suite expects 20 inputs to be rejected before firmware relocation. See [how to reproduce the FWC1 tests](docs/tests.md).
+A successful run ends with `34 tests passed (synthetic)`. The suite expects 23 inputs to be rejected before firmware relocation. See [how to reproduce the FWC1 tests](docs/tests.md).
 
 ## Hardware milestones
 
-The next hardware milestone requires a bootloader-populated device tree and a verified display or serial handoff. Android's screen resolution alone cannot establish the boot framebuffer stride. The port deliberately leaves the display and UFS untouched.
+The Android shell exposed the length of the live RAM property but could not read the addresses. The preflight now handles multiple contiguous RAM banks in either order. The next hardware milestone requires a bootloader-populated device tree, a verified display or serial handoff and a recoverable way to load the diagnostic. Android's screen resolution alone cannot establish the boot framebuffer stride. The port deliberately leaves the display and UFS untouched.
 
 Keep device trees, firmware archives, serial numbers and boot arguments out of public issues. Share the model, firmware revision, test label and a short redacted log.
 

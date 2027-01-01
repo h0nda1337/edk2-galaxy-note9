@@ -22,6 +22,7 @@ EXPECTED = {
     'bad-cells':12, 'reserve-heap':14, 'reserve-fd':14, 'reserve-cross':14, 'reserve-multi':14,
     'reserve-overflow':14, 'reserve-invalid':13, 'initrd-incomplete':4, 'initrd-conflict':4,
     'nonidentity-ranges':12, 'memreserve-conflict':11, 'wrong-compat':5,
+    'bank-gap':10, 'bank-overflow':9, 'too-many-banks':9,
     'malformed-memory':9, 'bad-magic':3, 'outside-load-window':2,
 }
 
@@ -169,6 +170,17 @@ def main():
                 sp.run(['fdtput','-ts',tree,'/','compatible','qcom,other'],check=True)
             elif label == 'malformed-memory':
                 put(tree,'/memory','reg',0,0x80000000,0x40000000)
+            elif label in ('bank-pair','bank-reverse','bank-gap','bank-overflow','too-many-banks'):
+                low = (0,0x80000000,0,0x28000000)
+                high = (0,0xa8000000,0,0x18000000)
+                banks = {
+                    'bank-pair': low+high,
+                    'bank-reverse': high+low,
+                    'bank-gap': low+(0,0xa8001000,0,0x17fff000),
+                    'bank-overflow': (0,0x80000000,0,0x40000000,0xffffffff,0xfffff000,0,0x2000),
+                    'too-many-banks': low*64+high,
+                }
+                put(tree,'/memory','reg',*banks[label])
             elif label == 'wrong-board':
                 put(tree,'/','qcom,board-id',8,7)
             elif label == 'wrong-soc':
@@ -226,7 +238,7 @@ def main():
             print(label, outcome, flush=True)
         for rev in (3,5,6,10):
             case(f'rev{rev:02d}', rev)
-        for label in ('reserve-before','reserve-end','alternate-base','el2','initrd-ok'):
+        for label in ('reserve-before','reserve-end','alternate-base','el2','initrd-ok','bank-pair','bank-reverse'):
             case(label)
         for label in EXPECTED:
             case(label,reject=True)

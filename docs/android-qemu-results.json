@@ -1,0 +1,93 @@
+{
+  "device": "SM-N9600",
+  "host": "Android 10",
+  "guest": "QEMU virt, Cortex-A57, TCG",
+  "payload_sha256": "91ea3afd0fc2fe644e5dc93220a576e4458a1927aa3e5e73d03fc790e4fd6c76",
+  "cases": [
+    {
+      "case": "rev03-stock",
+      "expected": 10,
+      "observed": 10,
+      "guest_application_passed": false
+    },
+    {
+      "case": "rev03-simulated",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "rev05-stock",
+      "expected": 10,
+      "observed": 10,
+      "guest_application_passed": false
+    },
+    {
+      "case": "rev05-simulated",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "rev06-stock",
+      "expected": 10,
+      "observed": 10,
+      "guest_application_passed": false
+    },
+    {
+      "case": "rev06-simulated",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "rev10-stock",
+      "expected": 10,
+      "observed": 10,
+      "guest_application_passed": false
+    },
+    {
+      "case": "rev10-simulated",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "bank-pair",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "bank-reverse",
+      "expected": 1,
+      "observed": 1,
+      "guest_application_passed": true
+    },
+    {
+      "case": "bank-gap",
+      "expected": 10,
+      "observed": 10,
+      "guest_application_passed": false
+    },
+    {
+      "case": "bank-overflow",
+      "expected": 9,
+      "observed": 9,
+      "guest_application_passed": false
+    },
+    {
+      "case": "firmware-conflict",
+      "expected": 14,
+      "observed": 14,
+      "guest_application_passed": false
+    },
+    {
+      "case": "wrong-soc",
+      "expected": 7,
+      "observed": 7,
+      "guest_application_passed": false
+    }
+  ],
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+}

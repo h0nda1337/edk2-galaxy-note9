@@ -78,7 +78,9 @@ STATIC UINT32 CheckTree (CONST VOID *Tree)
   CONST CHAR8 *Model;
   STATIC CONST CHAR8 Prefix[] = "Samsung CROWNQLTE CHN HK PROJECT Rev";
   UINT64 Start, Size;
-  BOOLEAN HasMemory = FALSE;
+  UINT64 Covered = CROWN_SCRATCH;
+  UINT64 Next;
+  INT32 Pass;
 
   if (!ValidLayout (Tree)) {
     return CrownHeader;
@@ -115,17 +117,30 @@ STATIC UINT32 CheckTree (CONST VOID *Tree)
     return CrownRamEncoding;
   }
   Reg = fdt_getprop (Tree, Node, "reg", &Len);
-  if (Reg == NULL || Len <= 0 || Len % 16 != 0) {
+  // A live SM-N9600 exposed a 32-byte memory/reg. With 2+2 cells that
+  // encodes two banks. Require continuous coverage regardless of order.
+  // Bound the number of scans and never sum sizes across a hole.
+  if (Reg == NULL || Len <= 0 || Len % 16 != 0 || Len / 16 > 64) {
     return CrownRamEncoding;
   }
-  for (I = 0; I < Len / 4; I += 4) {
-    Start = CellPair (Reg + I);
-    Size = CellPair (Reg + I + 2);
-    if (Start <= CROWN_SCRATCH && Size <= MAX_UINT64 - Start && Start + Size >= CROWN_END) {
-      HasMemory = TRUE;
+  for (Pass = 0; Pass < Len / 16 && Covered < CROWN_END; Pass++) {
+    Next = Covered;
+    for (I = 0; I < Len / 4; I += 4) {
+      Start = CellPair (Reg + I);
+      Size = CellPair (Reg + I + 2);
+      if (Size > MAX_UINT64 - Start) {
+        return CrownRamEncoding;
+      }
+      if (Start <= Covered && Start + Size > Next) {
+        Next = Start + Size;
+      }
     }
+    if (Next == Covered) {
+      break;
+    }
+    Covered = Next;
   }
-  if (!HasMemory) {
+  if (Covered < CROWN_END) {
     DEBUG ((DEBUG_ERROR, "CROWN no RAM coverage\n"));
     return CrownRamCoverage;
   }

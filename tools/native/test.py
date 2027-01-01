@@ -11,8 +11,8 @@ import subprocess as sp
 import tempfile
 
 
-def run(args, data=None):
-    return sp.run(args, input=data, stdout=sp.PIPE, check=True, timeout=30).stdout
+def run(args):
+    return sp.run(args, stdin=sp.DEVNULL, stdout=sp.PIPE, check=True, timeout=30).stdout
 
 
 def cases(trees):
@@ -29,9 +29,21 @@ def cases(trees):
             tmp.write_bytes(raw)
             run(['fdtput','-tx',tmp,'/memory','reg','0','80000000','0','40000000'])
             samples.append((f'rev{rev:02d}-simulated',tmp.read_bytes(),1))
+        original = tmp.read_bytes()
+        low = ['0','80000000','0','28000000']
+        high = ['0','a8000000','0','18000000']
+        for label, banks, code in (
+                ('bank-pair',low+high,1),
+                ('bank-reverse',high+low,1),
+                ('bank-gap',low+['0','a8001000','0','17fff000'],10),
+                ('bank-overflow',low+['ffffffff','fffff000','0','2000'],9)):
+            run(['fdtput','-tx',tmp,'/memory','reg',*banks])
+            samples.append((label,tmp.read_bytes(),code))
+        tmp.write_bytes(original)
         run(['fdtput','-c',tmp,'/reserved-memory/test'])
         run(['fdtput','-tx',tmp,'/reserved-memory/test','reg','0','b4000000','0','1000'])
         samples.append(('firmware-conflict',tmp.read_bytes(),14))
+        tmp.write_bytes(original)
         run(['fdtput','-tx',tmp,'/','qcom,msm-id','142','20001'])
         samples.append(('wrong-soc',tmp.read_bytes(),7))
     return samples
@@ -50,8 +62,8 @@ def main():
         raise ValueError('Expected a locally built AArch64 ELF')
     digest = hashlib.sha256(program).hexdigest()
     tests = cases(args.trees)
-    def shell(command, payload=None):
-        return run([args.adb,'-t',str(args.transport),'shell','-T',command], payload).decode().strip()
+    def shell(command):
+        return run([args.adb,'-t',str(args.transport),'shell','-T',command]).decode().strip()
     for key,expected in [('ro.product.model','SM-N9600'),('ro.product.device','crownqltechn'),
                          ('ro.board.platform','sdm845'),('ro.build.PDA','N9600ZHU9FWC1')]:
         if shell('getprop '+key) != expected:
@@ -88,6 +100,7 @@ def main():
     finally:
         shell('rm -f '+remote+' '+sample+' && rmdir '+temp+' && test ! -e '+temp)
     if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report,indent=2)+'\n')
     print(f'{len(tests)} native checks passed. Temporary program removed.')
 

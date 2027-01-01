@@ -15,6 +15,8 @@ The 27 fixed ranges agree across the four stock trees. The generic SDM845 vector
 
 The entry code checks a conservative envelope covering these regions before copying the firmware. Dynamic reservations can change at boot. Stock trees have a zeroed `/memory/reg` field, so their static layout alone cannot establish that this memory is available on a physical device.
 
+Android 10 on the SM-N9600 reported a 32-byte `/proc/device-tree/memory/reg` property. Its contents and `/sys/firmware/fdt` were unreadable to the ordinary ADB shell. With two address cells and two size cells, 32 bytes would describe two banks. The [validator](../Platform/Samsung/sdm845/crownqltechn/CrownEarly.c) handles up to 64 entries in any order and checks for overflow and gaps. The test bank boundaries are fixtures. Actual RAM addresses and the selected board revision remain unknown.
+
 The stock splash reservation starts at `0x9D400000` and spans 8 MiB. A 1440 × 2960 frame at 32 bits per pixel needs 17,049,600 bytes before any row padding. The active boot resolution, format, stride and actual reserved size must be checked before enabling framebuffer output. Android's virtual framebuffer and resolution override do not provide that evidence.
 
 The RAM log starts with a little-endian 32-bit byte count followed by ASCII. The diagnostic has a single boot CPU and stops after the UEFI application returns.

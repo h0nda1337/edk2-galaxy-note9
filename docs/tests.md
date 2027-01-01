@@ -4,10 +4,12 @@ Tested with Debian 13, Clang 19, GCC AArch64 14, DTC 1.7.2, QEMU 10.0.13 and Pyt
 
 | Suite | Booted to UEFI application | Expected early rejections | Total passed |
 | --- | ---: | ---: | ---: |
-| Synthetic | 9 | 20 | 29 |
-| FWC1 with simulated RAM | 9 | 20 | 29 |
+| [Synthetic](qemu-synthetic.json) | 11 | 23 | 34 |
+| [FWC1 with simulated RAM](qemu-fwc1.json) | 11 | 23 | 34 |
 
-Each suite checks four board revisions, both memory window edges, an alternate load address, EL2 and an initrd below the diagnostic. Negative cases check the specific rejection reason, five memory sentinels and absence of SEC output. See [test-crown.py](../tools/test-crown.py).
+Each suite checks four board revisions, both memory window edges, an alternate load address, EL2, an initrd below the diagnostic and two contiguous banks in both orders. Memory tests also cover a 4 KiB hole, overflow and an excessive bank count. Negative cases check the specific rejection reason, five memory sentinels and absence of SEC output. See [test-crown.py](../tools/test-crown.py).
+
+The [phone results](hardware.md) use the same payload in QEMU on Android and a separate native build of the preflight code.
 
 ## Local Samsung firmware
 
