@@ -1,0 +1,58 @@
+{
+  "mode": "native AArch64 EL0 on Android",
+  "model": "SM-N9600",
+  "firmware": "N9600ZHU9FWC1",
+  "sha256": "3ab7f283b3605db89bce2d5f6ad0193575dbcccfbd30a5ed4dbfd1c7cf3f8e53",
+  "tests": [
+    {
+      "case": "rev03-stock",
+      "expected": 10,
+      "observed": 10
+    },
+    {
+      "case": "rev03-simulated",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "rev05-stock",
+      "expected": 10,
+      "observed": 10
+    },
+    {
+      "case": "rev05-simulated",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "rev06-stock",
+      "expected": 10,
+      "observed": 10
+    },
+    {
+      "case": "rev06-simulated",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "rev10-stock",
+      "expected": 10,
+      "observed": 10
+    },
+    {
+      "case": "rev10-simulated",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "firmware-conflict",
+      "expected": 14,
+      "observed": 14
+    },
+    {
+      "case": "wrong-soc",
+      "expected": 7,
+      "observed": 7
+    }
+  ]
+}
