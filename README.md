@@ -4,7 +4,7 @@
 
 [Guía en español](docs/README.es.md) · [Memory map](docs/memory.md) · [QEMU test results](docs/tests.md) · [Physical device tests](docs/hardware.md)
 
-This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a UEFI application in QEMU. The application checks the memory map exposed by Boot Services. The current target stops after reporting the result to a RAM log.
+This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a UEFI application in QEMU. The application checks the UEFI memory map and draws a test card using a RAM-backed Graphics Output Protocol (GOP). The current target stops after reporting the result to a RAM log.
 
 > **Windows USB error 43 in Download Mode?** See the companion [Galaxy Note9 Download Mode fix](https://github.com/h0nda1337/galaxy-note9-download-mode-fix) for detection checks and the Android-to-Download workaround tested on this model.
 
@@ -16,7 +16,7 @@ This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a
 | Stage | Evidence |
 | --- | --- |
 | Board identification | SM-N9600, Qualcomm SDM845, firmware `N9600ZHU9FWC1` |
-| Native CPU test | [14/14 checks](docs/hardware.md) of the preflight code on a physical Note9 under Android, at EL0 |
+| Native CPU tests | [14/14 preflight checks](docs/hardware.md) and [3/3 graphics modes](docs/graphics.md) on a physical Note9 running Android, at EL0 |
 | Preflight | Checks boot parameters, board identity, RAM coverage and reservations before relocating the firmware |
 | SEC and DXE | A private memory map, a RAM console, page allocation and release |
 | UEFI application | `CrownProbe.efi` calls `GetMemoryMap` and checks every conventional memory range |
@@ -24,6 +24,16 @@ This experimental AArch64 port starts EDK II, dispatches a DXE driver and runs a
 | QEMU on the Note9 | [14/14 checks](docs/hardware.md#qemu-on-the-phone) in Android, including six complete guest runs of `CrownProbe.efi` |
 
 The Exynos Note9 and other Snapdragon variants have not been validated. The [board files](Platform/Samsung/sdm845/crownqltechn) are maintained here as an overlay for [edk2-sdm845](https://github.com/edk2-porting/edk2-sdm845/tree/e1952621f419f8db60ed28271264e1b5184c571d).
+
+## Graphics diagnostic
+
+<img src="docs/ram-gop.png" alt="Note9 720 × 1480 RAM test card with a calibration grid, color bars and mode details" width="190" align="right">
+
+The EDK II application and the native Android harness share the same graphics code. Both render the three sizes reported by this Note9. Every row has guard padding. The [test card](docs/ram-gop.png) came from a private memory buffer on the Snapdragon CPU. The exported 720 × 1480 image matched the UEFI application under QEMU on both the PC and the phone.
+
+The test uses a software framebuffer. The bootloader's display format and stride remain unknown. See [graphics results](docs/graphics.md) for dimensions, checksums and limitations.
+
+<br clear="right">
 
 ## Build and test
 
@@ -43,6 +53,7 @@ Choose a fresh path with `bash build.sh /path/to/new-build` if `build-note9` alr
 - `build-note9/workspace-crown/crown-ram.bin` — AArch64 entry stub and firmware volume
 - `build-note9/workspace-crown/synthetic/results.json` — test outcomes and payload digest
 - `build-note9/workspace-crown/synthetic/rev10.log` — one complete guest log
+- `build-note9/workspace-crown/synthetic/ram-gop.png` — visible pixels exported from QEMU guest RAM
 
 A successful run ends with `34 tests passed (synthetic)`. The suite expects 23 inputs to be rejected before firmware relocation. See [how to reproduce the FWC1 tests](docs/tests.md).
 

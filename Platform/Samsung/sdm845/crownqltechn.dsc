@@ -14,7 +14,7 @@
 [Defines]
   PLATFORM_NAME          = crownqltechn
   PLATFORM_GUID          = d989844e-fdca-45df-aab8-5361c8ee27cf
-  PLATFORM_VERSION       = 0.2
+  PLATFORM_VERSION       = 0.4
   DSC_SPECIFICATION      = 0x00010019
   OUTPUT_DIRECTORY       = Build/crownqltechn
   SUPPORTED_ARCHITECTURES = AARCH64
@@ -45,7 +45,7 @@
   gQcomTokenSpaceGuid.PcdUefiMemPoolSize|0x10000000
   gSimpleInitTokenSpaceGuid.PcdDeviceTreeStore|0xA2000000
   gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVendor|L"Samsung Note9 lab"
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"crownqltechn-0.2"
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"crownqltechn-0.4"
   gEfiMdePkgTokenSpaceGuid.PcdDebugPropertyMask|0x2F
   gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x800B05C7
   gEfiMdePkgTokenSpaceGuid.PcdReportStatusCodePropertyMask|0x06
@@ -156,4 +156,5 @@
     <LibraryClasses>
     PcdLib|MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf
   }
+  Platform/Samsung/sdm845/crownqltechn/CrownGopDxe.inf
   Platform/Samsung/sdm845/crownqltechn/CrownCheckDxe.inf

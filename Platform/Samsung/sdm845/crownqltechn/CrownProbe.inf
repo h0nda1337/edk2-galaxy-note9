@@ -4,11 +4,14 @@
   BASE_NAME = CrownProbe
   FILE_GUID = 7e9593a3-dd7a-44ea-848a-fb39a566cefe
   MODULE_TYPE = UEFI_APPLICATION
-  VERSION_STRING = 0.2
+  VERSION_STRING = 0.4
   ENTRY_POINT = UefiMain
 
 [Sources]
   CrownProbe.c
+  CrownGop.h
+  CrownVideoTest.c
+  CrownCard.c
   Crown.h
 
 [Packages]
@@ -16,6 +19,10 @@
 
 [LibraryClasses]
   BaseLib
+  BaseMemoryLib
   DebugLib
   UefiApplicationEntryPoint
   UefiBootServicesTableLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid

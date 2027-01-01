@@ -1,62 +1,117 @@
 {
-  "payload_sha256": "91ea3afd0fc2fe644e5dc93220a576e4458a1927aa3e5e73d03fc790e4fd6c76",
+  "payload_sha256": "3052285a35fb98f348b3106af257ce0222d36aa56e2e50b763b7f5c4feccf988",
   "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
   "device_trees": "FWC1 with simulated RAM",
   "cases": [
     {
       "test": "rev03",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "rev05",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "rev06",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "rev10",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "reserve-before",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "reserve-end",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "alternate-base",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "el2",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "initrd-ok",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "bank-pair",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "bank-reverse",
       "expected": "DXE PASS",
-      "observed": "DXE PASS"
+      "observed": "DXE PASS",
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "test": "missing-ram",

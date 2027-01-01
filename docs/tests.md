@@ -11,6 +11,8 @@ Each suite checks four board revisions, both memory window edges, an alternate l
 
 The [phone results](hardware.md) use the same payload in QEMU on Android and a separate native build of the preflight code.
 
+Every successful case now checks the [RAM GOP](graphics.md). Rev10 also saves the final image from guest memory. Two fresh builds in different absolute directories gave byte-identical firmware, EFI applications, synthetic results and test cards on the same Debian host. GenFw uses the module basename and Clang remaps the build root in source filenames. Toolchain or source changes can still change a digest.
+
 ## Local Samsung firmware
 
 After [building](../README.md#build-and-test), run these commands from the repository root. Use your own unmodified SM-N9600 AP archive for N9600ZHU9FWC1. The extractor reads only the boot member. It verifies the uncompressed image digest and compares the reserved-memory layouts.
@@ -31,7 +33,11 @@ Selected lines from a successful run
 CROWN SEC PASS
 CROWN MMU: RAM windows ready
 CROWN DXE: boot services online
-CROWN APP: GetMemoryMap Success, free pages=65210
+CROWN APP: GetMemoryMap Success, free pages=60917
+CROWN GOP: 1440x2960 stride=1472 bytes=17428480 crc=498D7D99
+CROWN GOP: 1080x2220 stride=1088 bytes=9661440 crc=E57C51AB
+CROWN GOP: 720x1480 stride=768 bytes=4546560 crc=2545FEEB
+CROWN GOP PASS: RAM only at 0xB1B60000
 CROWN DXE: StartImage returned Success
 CROWN DXE PASS
 ```

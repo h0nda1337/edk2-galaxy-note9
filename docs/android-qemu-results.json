@@ -2,91 +2,129 @@
   "device": "SM-N9600",
   "host": "Android 10",
   "guest": "QEMU virt, Cortex-A57, TCG",
-  "payload_sha256": "91ea3afd0fc2fe644e5dc93220a576e4458a1927aa3e5e73d03fc790e4fd6c76",
+  "payload_sha256": "3052285a35fb98f348b3106af257ce0222d36aa56e2e50b763b7f5c4feccf988",
   "cases": [
     {
       "case": "rev03-stock",
       "expected": 10,
       "observed": 10,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "rev03-simulated",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "rev05-stock",
       "expected": 10,
       "observed": 10,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "rev05-simulated",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "rev06-stock",
       "expected": 10,
       "observed": 10,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "rev06-simulated",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "rev10-stock",
       "expected": 10,
       "observed": 10,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "rev10-simulated",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "bank-pair",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "bank-reverse",
       "expected": 1,
       "observed": 1,
-      "guest_application_passed": true
+      "guest_application_passed": true,
+      "gop_crc32": [
+        "498D7D99",
+        "E57C51AB",
+        "2545FEEB"
+      ]
     },
     {
       "case": "bank-gap",
       "expected": 10,
       "observed": 10,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "bank-overflow",
       "expected": 9,
       "observed": 9,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "firmware-conflict",
       "expected": 14,
       "observed": 14,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     },
     {
       "case": "wrong-soc",
       "expected": 7,
       "observed": 7,
-      "guest_application_passed": false
+      "guest_application_passed": false,
+      "gop_crc32": []
     }
   ],
   "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"

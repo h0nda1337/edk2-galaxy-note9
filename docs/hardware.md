@@ -1,6 +1,6 @@
 # Galaxy Note9 hardware test log
 
-Both tests ran on an SM-N9600 with a Snapdragon 845, Android 10 and firmware `N9600ZHU9FWC1`. The phone stayed in Android throughout. **Direct boot through the Samsung bootloader remains untested.**
+All tests ran on an SM-N9600 with a Snapdragon 845, Android 10 and firmware `N9600ZHU9FWC1`. The phone stayed in Android throughout. **Direct boot through the Samsung bootloader remains untested.**
 
 | Input | Cases | Preflight result | QEMU guest |
 | --- | ---: | --- | --- |
@@ -16,11 +16,15 @@ Both tests ran on an SM-N9600 with a Snapdragon 845, Android 10 and firmware `N9
 
 [14/14 native checks passed](native-results.json). The physical CPU executed the C validation function used by the entry stub, compiled as an AArch64 Linux process. The ordinary ADB shell ran it at EL0. The process read local test DTBs through a private, read-only mapping. Its addresses were virtual. It did not access physical memory or boot partitions.
 
+## Native graphics
+
+[Three display sizes passed](native-gop-results.json) in a separate EL0 executable that uses the same GOP implementation, drawing code and graphics checks as the firmware. Android reported the mode sizes. Pitch and format are lab settings. [See the exported pixels and test method](graphics.md).
+
 ## QEMU on the phone
 
 [14/14 guest checks passed](android-qemu-results.json). The same `crown-ram.bin` used on the [Linux host](tests.md) ran in QEMU 10.0.13 on Android. QEMU used software translation (TCG), a single Cortex-A57 vCPU, the Arm virt machine, no network device and no disks. The runner read the guest's preflight word and RAM log via QMP. Six cases reached `CrownProbe.efi`, checked the UEFI memory map and returned successfully. Eight rejected cases had the expected code and an empty RAM log.
 
-The active device tree was unreadable from the Android shell. The addresses in the positive cases are simulated. See [memory layout and remaining questions](memory.md).
+The runner also verified the three frame CRCs on every successful guest run. In the Rev10 simulated case, it stopped the guest and exported the small test card through QMP. The active device tree was unreadable from the Android shell. The addresses in the positive cases are simulated. See [memory layout and remaining questions](memory.md).
 
 ## Reproduce
 
@@ -30,9 +34,10 @@ Use a trusted checkout. [Build the firmware](../README.md#build-and-test) and [e
 bash tools/native/build.sh
 adb devices -l
 python3 tools/native/test.py --trees trees --transport TRANSPORT_ID --out logs/native.json
+python3 tools/native/screen.py --transport TRANSPORT_ID
 ```
 
-Replace `TRANSPORT_ID` with the numeric transport ID of the intended phone. Keep the device list private. For the second test run
+Replace `TRANSPORT_ID` with the numeric transport ID of the intended phone. Keep the device list private. For the QEMU test run
 
 ```bash
 python3 tools/native/prepare_qemu.py
@@ -41,6 +46,6 @@ python3 tools/native/phone_qemu.py --trees trees --transport TRANSPORT_ID
 
 The [package manifest](../tools/native/debian-arm64.json) pins the archive and file digests from the Debian 13.8 arm64 package index. The preparation script checks the SHA-256 of each of the 46 packages and extracts 51 regular files into `build-note9/arm64-qemu`. It does not install packages or run their maintainer scripts. If a mirror retires a version, use the matching verified archives in the cache. Never substitute an unchecked runtime.
 
-With WSL and Windows Platform Tools, pass `--adb adb.exe` to both phone runners. Put `--program`, `--runtime`, `--payload` and the phone QEMU `--logs` on a Windows-accessible drive. Keep the EDK II build itself on the Linux filesystem. Run each script with `--help` for paths.
+With WSL and Windows Platform Tools, pass `--adb adb.exe` to the phone runners. Put `--program`, `--runtime`, `--payload` and the phone QEMU `--logs` on a Windows-accessible drive. Keep the EDK II build itself on the Linux filesystem. Run each script with `--help` for paths.
 
-Both runners check the device and ADB shell identity before creating a unique directory under `/data/local/tmp`. They verify the copied program and remove test files in a finally block. Keep the cable connected through the cleanup message. A disconnection can leave temporary files behind. The reports omit serial numbers. Neither test needs root, a reboot, Download Mode or a recovery change.
+All three runners check the device and ADB shell identity before creating a unique directory under `/data/local/tmp`. They verify the copied program and remove test files in a finally block. Keep the cable connected through the cleanup message. A disconnection can leave temporary files behind. The reports omit serial numbers. Neither test needs root, a reboot, Download Mode or a recovery change.

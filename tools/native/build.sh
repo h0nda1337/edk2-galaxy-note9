@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: BSD-2-Clause-Patent
-# Build only the user-mode tree validator. No SEC entry or physical memory writes.
+# User-mode validators only. No SEC entry, physical memory or display writes.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 edk="${1:-build-note9/Common/edk2}"
@@ -17,4 +17,8 @@ cc=aarch64-linux-gnu-gcc
   "$out/main.o" "$src"/{CrownEarly.c,CrownPrimitives.c} \
   "$fdt"/{fdt.c,fdt_ro.c,fdt_addresses.c} \
   -static-pie -s -Wl,--gc-sections,-z,noexecstack -o "$out/crown-preflight"
-sha256sum "$out/crown-preflight"
+"$cc" -Os -Wall -Werror -fPIE -fno-strict-aliasing -fshort-wchar -mstrict-align \
+  -DMDEPKG_NDEBUG -I"$edk/MdePkg/Include" -I"$edk/MdePkg/Include/AArch64" -I"$src" \
+  tools/native/screen.c "$src"/{CrownGop.c,CrownVideoTest.c,CrownCard.c} \
+  -static-pie -s -Wl,-z,noexecstack -o "$out/crown-screen"
+sha256sum "$out/crown-preflight" "$out/crown-screen"

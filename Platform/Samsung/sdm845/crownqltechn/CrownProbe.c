@@ -4,6 +4,43 @@
 #include <Library/DebugLib.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include "Crown.h"
+#include "CrownGop.h"
+
+STATIC EFI_STATUS RunGraphics (VOID)
+{
+  EFI_GUID Private = CROWN_RAM_GOP_GUID;
+  CROWN_GOP *Gop, *Ram;
+  EFI_STATUS Status;
+  UINT32 Mode, Crc;
+  EFI_PHYSICAL_ADDRESS Base;
+
+  Status = gBS->LocateProtocol (&Private, NULL, (VOID **)&Ram);
+  if (EFI_ERROR (Status)) {
+    return Status;
+  }
+  Status = gBS->LocateProtocol (&gEfiGraphicsOutputProtocolGuid, NULL, (VOID **)&Gop);
+  if (EFI_ERROR (Status) || Gop != Ram) {
+    return EFI_UNSUPPORTED;
+  }
+  Base = Gop->Mode->FrameBufferBase;
+  if (Base < CROWN_POOL + CROWN_GUARD_BYTES || Base > CROWN_STACK - CROWN_VIDEO_BYTES - CROWN_GUARD_BYTES) {
+    return EFI_DEVICE_ERROR;
+  }
+  for (Mode = 0; Mode < CROWN_MODE_COUNT; Mode++) {
+    Status = CrownTestVideo (Gop, Mode);
+    if (EFI_ERROR (Status) || Gop->Mode->FrameBufferBase != Base) {
+      DEBUG ((DEBUG_ERROR, "CROWN GOP: mode %u failed %r\n", Mode, Status));
+      return EFI_DEVICE_ERROR;
+    }
+    // The diagnostic does not dispatch RuntimeDxe. Use BaseLib directly.
+    Crc = CalculateCrc32 ((VOID *)(UINTN)Base, Gop->Mode->FrameBufferSize);
+    DEBUG ((DEBUG_INFO, "CROWN GOP: %ux%u stride=%u bytes=%u crc=%08x\n",
+            Gop->Mode->Info->HorizontalResolution, Gop->Mode->Info->VerticalResolution,
+            Gop->Mode->Info->PixelsPerScanLine, (UINT32)Gop->Mode->FrameBufferSize, Crc));
+  }
+  DEBUG ((DEBUG_INFO, "CROWN GOP PASS: RAM only at 0x%lx\n", Base));
+  return EFI_SUCCESS;
+}
 
 // Verify the memory map returned to an actual EDK2 application. All conventional
 // pages must belong to the private heap, excluding the live SEC stack.
@@ -51,5 +88,5 @@ EFI_STATUS EFIAPI UefiMain (IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *Syst
   }
   gBS->FreePool (Map);
   DEBUG ((DEBUG_INFO, "CROWN APP: GetMemoryMap %r, free pages=%lu\n", Status, FreePages));
-  return Status;
+  return EFI_ERROR (Status) ? Status : RunGraphics ();
 }

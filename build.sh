@@ -37,7 +37,7 @@ fetch freetype freetype/freetype 6a2b3e4007e794bfc6c91030d0ed987f925164a8 03c24e
 cd "$here"
 for file in Platform/Samsung/sdm845/crownqltechn.{dsc,fdf,fdf.inc} \
             Platform/Samsung/sdm845/crownqltechn/*.{c,h,S,ld,inf} \
-            configs/devices/crownqltechn.conf tools/{build-crown.sh,crown_ap.py,test-crown.py}; do
+            configs/devices/crownqltechn.conf tools/{build-crown.sh,crown_ap.py,crown_video.py,test-crown.py}; do
   install -Dm644 "$file" "$dest/$file"
 done
 cd "$dest"

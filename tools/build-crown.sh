@@ -16,6 +16,27 @@ export CONF_PATH="$WORKSPACE/Conf"
 mkdir -p "$CONF_PATH"
 source "$root/Common/edk2/edksetup.sh"
 cp tools/{build_rule.txt,tools_def.txt} "$CONF_PATH/"
+# GenFw records its input name in PE debug metadata. Pass a basename to
+# avoid embedding an absolute build path. Only edit this build's local rule.
+python3 - "$CONF_PATH/build_rule.txt" <<'PY'
+from pathlib import Path
+import sys
+rule = Path(sys.argv[1])
+text = rule.read_text()
+old = '"$(GENFW)" -e $(MODULE_TYPE) -o ${dst} ${src} $(GENFW_FLAGS)'
+new = 'cd "$(DEBUG_DIR)" && "$(GENFW)" -e $(MODULE_TYPE) -o ${dst} $(MODULE_NAME).dll $(GENFW_FLAGS)'
+if text.count(old) != 1:
+    raise SystemExit('Unexpected upstream GenFw rule')
+rule.write_text(text.replace(old, new))
+
+# SafeString.c also logs __FILE__ in a diagnostic branch.
+tools = rule.with_name('tools_def.txt')
+text = tools.read_text()
+flag = 'DEBUG_CLANG38_AARCH64_CC_FLAGS    = DEF(CLANG38_AARCH64_CC_FLAGS)'
+if text.count(flag) != 1:
+    raise SystemExit('Unexpected upstream Clang flags')
+tools.write_text(text.replace(flag, flag + f' -ffile-prefix-map={Path.cwd()}=.'))
+PY
 make -C "$EDK_TOOLS_PATH" -j"${JOBS:-6}"
 build -s -n "${JOBS:-6}" -a AARCH64 -t CLANG38 -b DEBUG \
   -p Platform/Samsung/sdm845/crownqltechn.dsc

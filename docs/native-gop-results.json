@@ -1,0 +1,36 @@
+{
+  "device": "SM-N9600",
+  "firmware": "N9600ZHU9FWC1",
+  "execution": "native AArch64 EL0",
+  "target": "guarded private RAM only",
+  "program_sha256": "2791e8cfa84f318dc779553bb646b19d68aa92d16382c462f8aced2b75767440",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 2960,
+      "pitch_pixels": 1472,
+      "size_bytes": 17428480,
+      "crc32": "498D7D99",
+      "sha256": "ed1107d36fa871b45d8382f968722d60129760f90f3f48cc9dec22d18ef2f891",
+      "padding_intact": true
+    },
+    {
+      "width": 1080,
+      "height": 2220,
+      "pitch_pixels": 1088,
+      "size_bytes": 9661440,
+      "crc32": "E57C51AB",
+      "sha256": "6a7335d043240201f7103c4b2d85558c156e34a33d91f525ae7c2c8db66952f6",
+      "padding_intact": true
+    },
+    {
+      "width": 720,
+      "height": 1480,
+      "pitch_pixels": 768,
+      "size_bytes": 4546560,
+      "crc32": "2545FEEB",
+      "sha256": "b36d73f7c983c86198741836d3cf28075f3184e5695a4ce75874ef5c05ebd75b",
+      "padding_intact": true
+    }
+  ]
+}

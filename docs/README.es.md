@@ -6,7 +6,7 @@ Si Windows muestra el **código 43 en modo Download**, consulta la [guía del fi
 
 El firmware experimental llega a DXE en QEMU, reserva y libera memoria y ejecuta `CrownProbe.efi`. La aplicación revisa el mapa de memoria mediante los servicios de arranque UEFI. Al terminar se detiene de forma intencional.
 
-> **No flashees el binario.** No se ha comprobado el arranque físico. El proyecto no genera una imagen Android para Odin y no incluye controladores de almacenamiento o pantalla. El modelo Exynos queda fuera de este perfil.
+> **No flashees el binario.** No se ha comprobado el arranque físico. El proyecto no genera una imagen Android para Odin y no incluye controladores de almacenamiento ni del panel físico. El modelo Exynos queda fuera de este perfil.
 
 ## Prueba en Linux o WSL
 
@@ -25,6 +25,8 @@ El resultado esperado es `34 tests passed (synthetic)`. En 23 de los casos la re
 El Snapdragon 845 ejecutó el validador del port como proceso AArch64 en Android. Pasaron los [14 casos nativos](native-results.json). Las direcciones utilizadas son virtuales y privadas del proceso.
 
 También se ejecutó QEMU dentro de Android en el mismo Note9. De los [14 casos](android-qemu-results.json), seis completaron `CrownProbe.efi` y ocho se detuvieron con el código previsto. Los [pasos para repetir ambas pruebas](hardware.md) requieren ADB autorizado. Se eliminaron los archivos temporales al terminar.
+
+El controlador gráfico pasó [tres pruebas nativas](native-gop-results.json). Dibuja la [carta de prueba](ram-gop.png) en memoria privada. La imagen de 720 × 1480 fue idéntica en el proceso nativo, en QEMU para Android y en las dos pruebas del PC. Las tres resoluciones dieron la misma suma de comprobación en todos los entornos. Los valores de formato y separación entre filas son parámetros de la [prueba gráfica](graphics.md).
 
 El arranque directo desde el cargador de Samsung sigue pendiente. Android permite ver que la propiedad de memoria ocupa 32 bytes, pero restringe la lectura de las direcciones reales. El validador ahora acepta bancos contiguos en cualquier orden y rechaza huecos en la zona que necesita el firmware. Todavía hay que confirmar el mapa de memoria real y una salida de diagnóstico antes de intentar ese arranque.
 

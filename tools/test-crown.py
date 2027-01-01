@@ -11,6 +11,8 @@ import subprocess as sp
 import tempfile
 import time
 
+from crown_video import MODES, check_log, frame
+
 
 REASONS = {
     2:'load address', 3:'FDT header or address', 4:'initrd', 5:'compatible or root cell widths',
@@ -56,7 +58,7 @@ def synthetic(dest, rev):
     sp.run(['dtc','-q','-I','dts','-O','dtb','-o',dest], input=dts.encode(), check=True)
 
 
-def run_guest(tmp, base, dt_addr, el2=False):
+def run_guest(tmp, base, dt_addr, el2=False, capture=None):
     sentinels = [0xa2000000, 0xa2020000, 0xa3000000, 0xb2fc0000, 0xb4000000]
     args = ['qemu-system-aarch64','-machine','virt,virtualization=on' if el2 else 'virt','-cpu','cortex-a57','-accel','tcg',
             '-m','2048','-smp','1','-nodefaults','-display','none','-nic','none',
@@ -101,6 +103,13 @@ def run_guest(tmp, base, dt_addr, el2=False):
                 text = data[4:4+count].decode('ascii', errors='replace').replace('\r','')
                 if any(k in text for k in ('CROWN DXE PASS\n','CROWN DXE FAIL\n','CROWN SEC REJECT\n','ASSERT ')):
                     require(verdict == 1, "missing preflight acceptance")
+                    if 'CROWN DXE PASS' in text:
+                        video = check_log(text)
+                        if capture:
+                            request('stop')
+                            _, h, pitch, _, _ = MODES[-1]
+                            request('pmemsave', val=video, size=h*pitch*4, filename='gop.raw')
+                            frame((tmp/'gop.raw').read_bytes(), 2, capture)
                     return text
                 require(time.monotonic() < deadline, 'guest timeout\n'+text[-1000:])
         finally:
@@ -138,10 +147,10 @@ def main():
         tmp = Path(td)
         (tmp/'payload.bin').write_bytes(payload)
         tree = tmp/'test.dtb'
-        def launch(base, dt_addr, el2=False):
+        def launch(base, dt_addr, el2=False, capture=None):
             # ldr x0, fdt; ldr x1, payload; br x1; .align 3; .quad fdt, payload
             (tmp/'entry.bin').write_bytes(struct.pack('<IIIIQQ',0x58000080,0x580000a1,0xd61f0020,0,dt_addr,base))
-            return run_guest(tmp,base,dt_addr,el2)
+            return run_guest(tmp,base,dt_addr,el2,capture)
 
         if args.handoff:
             require(40 <= args.handoff.stat().st_size <= 0x200000, 'FDT size outside lab window')
@@ -221,7 +230,7 @@ def main():
             base, dt_addr = (0x80008000,0x81e00000) if label == 'alternate-base' else (0x80080000,0x83000000)
             if label == 'outside-load-window':
                 base = 0x86000000
-            text = launch(base,dt_addr,label == 'el2')
+            text = launch(base,dt_addr,label == 'el2', args.logs/'ram-gop.png' if label == 'rev10' else None)
             (args.logs/(label+'.log')).write_text(text)
             if reject:
                 ok = f'CROWN PREFLIGHT REJECT {EXPECTED[label]} (' in text and 'CROWN SEC PASS' not in text and 'CROWN DXE' not in text
@@ -234,7 +243,10 @@ def main():
             require(ok and 'ASSERT ' not in text, label+' failed:\n'+text[-900:])
             outcome = 'REJECT ' + str(EXPECTED[label]) if reject else 'DXE PASS'
             observed = re.search(r'CROWN (?:PREFLIGHT )?(REJECT [0-9]+|DXE PASS)',text)[1]
-            results['cases'].append(dict(test=label, expected=outcome, observed=observed))
+            record = dict(test=label, expected=outcome, observed=observed)
+            if not reject:
+                record['gop_crc32'] = [row[3] for row in MODES]
+            results['cases'].append(record)
             print(label, outcome, flush=True)
         for rev in (3,5,6,10):
             case(f'rev{rev:02d}', rev)
